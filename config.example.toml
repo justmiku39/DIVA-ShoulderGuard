@@ -1,0 +1,20 @@
+# Back up your existing MOAR MACROS config.toml before using this example.
+# Place both DLLs beside config.toml in the same mod folder.
+enabled = true
+dll = ["macros.dll", "ShoulderGuard.dll"]
+
+[[override]]
+buttons = ["CROSS"]
+keys = ["CONTROLLER_L1"]
+
+[[override]]
+buttons = ["SQUARE"]
+keys = ["CONTROLLER_L2"]
+
+[[override]]
+buttons = ["CIRCLE"]
+keys = ["CONTROLLER_R1"]
+
+[[override]]
+buttons = ["TRIANGLE"]
+keys = ["CONTROLLER_R2"]
