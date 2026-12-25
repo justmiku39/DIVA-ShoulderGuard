@@ -1,50 +1,60 @@
 # DIVA ShoulderGuard
 
-[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/justmiku39/DIVA-ShoulderGuard/releases/tag/v0.1.0) · [Example layout](config.example.toml)
+[简体中文](README.zh-CN.md) · [Download v0.3.1 for Windows x64](https://github.com/justmiku39/DIVA-ShoulderGuard/releases/tag/v0.3.1) · [Feature settings](ShoulderGuard.example.ini) · [Example layout](config.example.toml)
 
-A small **MOAR MACROS add-on** for Hatsune Miku: Project DIVA Mega Mix+ on Windows. Use it if a shoulder button assigned to a single note also triggers the game's four-note chord. For example, you can keep R1 on Circle for HOLD transitions without losing the regular Circle button or D-pad Right.
+A **MOAR MACROS add-on** for Hatsune Miku: Project DIVA Mega Mix+ on Steam. Keep the four shoulder buttons on individual notes, filter conflicting four-note chords and tune a wired DualShock 4 for repeated taps.
 
-**Requires an existing copy of MOAR MACROS.** Its [original repository](https://github.com/vixen256/macros) returned 404 when this version was published. This package does not include `macros.dll`. If you already cleared both four-note shoulder assignments in the game, you probably don't need this add-on.
+**Already using ShoulderGuard?** Exit the game and extract the Windows ZIP beside `macros.dll`. Keep your `config.toml` and `ShoulderGuard.ini`. The archive contains examples only. Open **DIVA-Feel.exe** to change features without remapping your buttons. Restart the game after saving.
 
-## Compatibility
+## What's new since v0.1.0
 
-| Component | Tested version |
-| --- | --- |
-| Windows x64, Steam app 1761390 | Game build 11004484 |
-| [DIVA Mod Loader](https://github.com/blueskythlikesclouds/DivaModLoader/releases/tag/v0.0.16) | v0.0.16 |
-| MOAR MACROS | December 2023 build, SHA-256 below |
+The original chord filter can now be turned off. Three more switches control trigger response and HOLD behavior. The new settings window uses Chinese or English according to your Windows display language. It reads the current layout and writes only `ShoulderGuard.ini`. Saving over existing settings creates a backup. Older files keep their explicit values.
 
-```text
-CBE3C84B59C3A56F621E57AB10642BE4E587B6EC14A39EF9C09EA85CCB1AA881
-```
+| Setting | Fresh install | Effect |
+| --- | --- | --- |
+| `QuadFilter` | On | Ignore a native four-note binding assigned exclusively to a mapped shoulder. Shared keyboard/controller bindings remain. |
+| `Rapid` | On | On a supported wired DS4, allow L2/R2 to register a second squeeze after partial release. Turn off for native trigger input. |
+| `HoldGuard` | On | Require a deeper release while a trigger carries an active HOLD. Only applies with Rapid on. |
+| `Transfer` | **Off** | Experimental practice option. Keep an existing HOLD when the same note is tapped on the opposite group, shoulder ↔ face or D-pad. |
 
-The hash identifies the tested dependency. It is not an upstream signature. The plugin checks version-specific module metadata and offsets. Other builds are unsupported.
+**Try it in practice.** If R1 is bound to ○, keep the face ○ down on a HOLD and tap R1 on another ○. Try the reverse while keeping R1 down. With Transfer on, both taps should reach the game and the original HOLD should continue. Face ↔ D-pad retaps follow the game's normal rules. Releasing the original input, ambiguous multi-key presses and lost notes in a shared HOLD can still end it. There is no automatic sustain.
+
+**Transfer can change the HOLD bonus.** Leave it off for scores you want to compare with stock play. This project makes no claim of exact Switch behavior. The session counter in DIVA-Feel reads the loaded plugin's counters for prevented resets, not hit judgements. Counters disappear when the game closes.
 
 ## Installation
 
-1. Exit the game. Find the mod folder containing your existing `macros.dll` and back up its `config.toml` outside the mods folder.
-2. Extract the **Windows ZIP** from the release into that same folder. Leave the loader's root configuration alone.
-3. For a fresh four-shoulder layout, copy `config.example.toml` over the mod's `config.toml` after backing it up. For a manual merge, use `dll = ["macros.dll", "ShoulderGuard.dll"]` and put the four single-note overrides first. Each shoulder and each note must occur once in those four overrides.
-4. Keep the original face and D-pad bindings. Remove any other shoulder bindings for slides, doubles or triples. Leave the controller's shoulder inputs distinct in Steam Input. Restart through Steam.
+Requires Windows x64, Steam app 1761390 **build 11004484**, [DIVA Mod Loader v0.0.16](https://github.com/blueskythlikesclouds/DivaModLoader/releases/tag/v0.0.16) and an existing **MOAR MACROS** installation. The December 2023 `macros.dll` used for development has SHA-256 `CBE3C84B59C3A56F621E57AB10642BE4E587B6EC14A39EF9C09EA85CCB1AA881`. This identifies the dependency. Other builds are unsupported. The original [MOAR MACROS link](https://github.com/vixen256/macros) returned 404 when checked. Its DLL is not bundled.
 
-| Example | L1 | L2 | R1 | R2 |
-| --- | --- | --- | --- | --- |
-| Note | × Cross | □ Square | ○ Circle | △ Triangle |
+1. Exit the game and back up the mod folder outside `mods`. Extract the Windows ZIP from Releases into the folder with `macros.dll`.
+2. For a new layout use [config.example.toml](config.example.toml) as the mod's `config.toml`. Its example is L1 ×, L2 □, R1 ○, R2 △. To keep a custom layout, merge `dll = ["macros.dll", "ShoulderGuard.dll"]` and put four single-note overrides first. Use each shoulder and each note once. Leave the loader's root config alone.
+3. Keep the original face and D-pad bindings. Clear conflicting slide, double or triple bindings and keep shoulder inputs distinct in Steam Input. If QuadFilter is off, clear native four-note bindings too.
+4. Use **DIVA-Feel.exe** or copy [ShoulderGuard.example.ini](ShoulderGuard.example.ini) to `ShoulderGuard.ini` if it does not exist. Use 1 for on and 0 for off. Start the game through Steam.
 
-The optional Chinese-language editor `DIVA-Shoulders.exe` reads the adjacent `config.toml` in the **example format**. Selecting an occupied note swaps the two assignments. Click **保存设置** to save. It backs up changes and requires the game to be closed. The checkbox controls **both** DLLs. For custom configs with more bindings, edit by hand.
+To remove the add-on, exit the game, remove only `ShoulderGuard.dll` from the mod's DLL list and move that DLL outside the mod folder. Restore the backup if you also want the previous layout.
 
-**Remove only ShoulderGuard** by closing the game, removing its DLL name from the mod's `dll` list and moving `ShoulderGuard.dll` out of the folder. Restore the backup to revert your layout too.
+## Trigger tuning and optional tools
 
-## Scope and testing
+Rapid requires exactly one USB DualShock 4 v2 (`054C:09CC`). Connect before launch and release both triggers fully to initialize. If unavailable the plugin uses the game's own trigger input. Restart after reconnecting. Bluetooth, other DS4 revisions and Xbox analog reports are unsupported.
 
-MOAR MACROS supplies four additional input slots. ShoulderGuard checks for four distinct shoulder bindings in slots 60–63 and filters native quad slots 36 and 37 only when a slot is bound exclusively to a shoulder. Shared keyboard/controller slots are preserved. The in-game menu can still show the old quad bindings. This filter operates on runtime note lists and does not edit saves, change HOLD scoring or generate taps.
+| 0–255 units | Default | Range | Lower values |
+| --- | ---: | ---: | --- |
+| Press | 32 | 16–96 | Lighter first squeeze |
+| Rise | 36 | 20–70 | Less movement to press again |
+| Travel | 72 | 48–115 | Smaller maximum rebound needed for normal repeated taps |
 
-- Verified in practice mode with the example layout. Each note retained its original face and D-pad slots plus one shoulder. Both conflicting quad slots were absent from all four note lists.
-- Offline tests cover 24 layouts × 4,096 button states, overlapping holds, repeated filtering, incomplete layouts and shared bindings. The edge tests use a model. Physical controller timing and HOLD scoring have not been verified.
-- To test a handoff, hold Circle on a HOLD note, press R1 before releasing Circle and check whether the counter continues. Try the reverse direction too.
+The actual release also depends on the previous peak and the HOLD guard. A short observed release and press can span two game polls. Very fast movement can still be missed.
 
-## Build
+- **DIVA-PadTest.exe** (Chinese) compares native and adjusted trigger edges at about 60 Hz outside the game. Space resets counters and reloads settings. It cannot judge chart timing or in-game HOLDs.
+- **DIVA-Shoulders.exe** (Chinese) is the separate mapping editor for the example TOML format. Selecting an occupied symbol swaps assignments. Its master checkbox controls **both DLLs**. Use DIVA-Feel for individual features.
 
-On Windows x64 with Zig 0.13.0 and the .NET Framework 4.x C# compiler, run `./build.ps1` in PowerShell. The script builds and tests the filter and editor under `build/`. No game files are needed for the offline tests.
+## Compatibility and testing
 
-Thanks to [DIVA Mod Loader](https://github.com/blueskythlikesclouds/DivaModLoader) and the authors of MOAR MACROS. [Community discussion of single-note bindings](https://www.reddit.com/r/ProjectDiva/comments/1nue787/). Unofficial community project, unaffiliated with SEGA or Crypton Future Media.
+MOAR MACROS supplies the extra note slots. ShoulderGuard filters slots 36–37 only after identifying four distinct shoulders in slots 60–63. The menu may still display old bindings. Transfer uses a version-checked runtime hook on the same-note reset path. It leaves timing, unrelated updates and normal releases to the game. No game executable or save file is patched on disk.
+
+[MikuPadConfig](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/mod/README.md) offers Switch-style remapping directly in the game. Both approaches affect controller input during play. Combining them is untested and discouraged.
+
+Run `./build.ps1` on Windows x64 with Zig 0.13.0 and the .NET Framework 4.x compiler. The script verifies a pinned [MinHook](https://github.com/TsudaKageyu/minhook/tree/c3fcafdc10146beb5919319d0683e44e3c30d537) ZIP and builds under `build/`. For offline builds, place the matching archive at `build/minhook.zip`. See [third-party notices](MinHook-LICENSE.txt).
+
+Tests cover 24 layouts × 4,096 input states, 576 directed re-press cases, mixed holds, 400 trigger rebound cases, 16 switch combinations, editor saves and an isolated hook fixture. These tests do not establish live scoring or physical controller timing for v0.3.1.
+
+Thanks to the authors of DIVA Mod Loader and MOAR MACROS. [Community discussion of extra bindings](https://www.reddit.com/r/ProjectDiva/comments/1nue787/). Unofficial community project, unaffiliated with SEGA or Crypton Future Media.
