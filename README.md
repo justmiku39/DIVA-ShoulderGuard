@@ -2,7 +2,22 @@
 
 [简体中文](README.zh-CN.md) · [Download v0.3.1 for Windows x64](https://github.com/justmiku39/DIVA-ShoulderGuard/releases/tag/v0.3.1) · [Feature settings](ShoulderGuard.example.ini) · [Example layout](config.example.toml)
 
-A **MOAR MACROS add-on** for Hatsune Miku: Project DIVA Mega Mix+ on Steam. Keep the four shoulder buttons on individual notes, filter conflicting four-note chords and tune a wired DualShock 4 for repeated taps.
+**Independent shoulder HOLD and faster L2/R2 re-presses** for Hatsune Miku: Project DIVA Mega Mix+ on Steam. This add-on requires MOAR MACROS. Once each shoulder has its own note, open **DIVA-Feel.exe** to tune both features without changing your layout.
+
+- **Independent HOLD** (practice option, off by default). If R1 maps to ○, keep the face ○ down on a HOLD and tap R1 for the next ○. The original HOLD can continue while the new tap reaches the game. This works in either direction with face buttons or the D-pad. Face ↔ D-pad stays stock. Keep the original input down. This option can affect your bonus.
+- **Rapid trigger reset and HOLD protection** (on by default). A wired DualShock 4 v2 can register another squeeze after a partial release. A trigger carrying a HOLD needs a deeper release. At default settings, a squeeze from 255 down to 120 and back to 255 counts as a second tap during normal play and stays down during a trigger HOLD.
+
+## How does it compare with MikuPadConfig?
+
+Both projects support single-note shoulders. **Registering a new tap** and **preserving the previous HOLD** are separate decisions.
+
+| Goal | ShoulderGuard v0.3.1 | MikuPadConfig v1.1 |
+| --- | --- | --- |
+| Assign individual notes | Uses MOAR MACROS with a separate layout editor and a native quad filter | Restores the Switch-style controller screen for per-button assignments in the game |
+| Tap the same note while holding it | Sends the new tap to the game. Independent HOLD can also preserve the active note across shoulder ↔ face or D-pad taps | Recognizes another physical button as a new tap. Equivalent HOLD preservation is unverified |
+| Tune L2/R2 | Adjustable first press, re-press and rebound for wired DS4 v2, plus a HOLD guard and trigger tester | Comparable analog trigger settings are not documented in the reviewed version |
+
+See MikuPadConfig's [guide](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/mod/README.md#how-it-works), [bindings](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/mod/config.toml) and [tap handling](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/src/play.cpp#L75-L90). Both approaches affect controller input during play. Use them separately until compatibility has been tested.
 
 **Already using ShoulderGuard?** Exit the game and extract the Windows ZIP beside `macros.dll`. Keep your `config.toml` and `ShoulderGuard.ini`. The archive contains examples only. Open **DIVA-Feel.exe** to change features without remapping your buttons. Restart the game after saving.
 
@@ -17,9 +32,7 @@ The original chord filter can now be turned off. Three more switches control tri
 | `HoldGuard` | On | Require a deeper release while a trigger carries an active HOLD. Only applies with Rapid on. |
 | `Transfer` | **Off** | Experimental practice option. Keep an existing HOLD when the same note is tapped on the opposite group, shoulder ↔ face or D-pad. |
 
-**Try it in practice.** If R1 is bound to ○, keep the face ○ down on a HOLD and tap R1 on another ○. Try the reverse while keeping R1 down. With Transfer on, both taps should reach the game and the original HOLD should continue. Face ↔ D-pad retaps follow the game's normal rules. Releasing the original input, ambiguous multi-key presses and lost notes in a shared HOLD can still end it. There is no automatic sustain.
-
-**Transfer can change the HOLD bonus.** Leave it off for scores you want to compare with stock play. This project makes no claim of exact Switch behavior. The session counter in DIVA-Feel reads the loaded plugin's counters for prevented resets, not hit judgements. Counters disappear when the game closes.
+Ambiguous presses or a released note in a shared HOLD can still end it. Leave Transfer off when comparing scores with stock play. Exact Switch behavior is unverified. The DIVA-Feel counter shows prevented resets for this session. It does not measure note accuracy.
 
 ## Installation
 
@@ -50,8 +63,6 @@ The actual release also depends on the previous peak and the HOLD guard. A short
 ## Compatibility and testing
 
 MOAR MACROS supplies the extra note slots. ShoulderGuard filters slots 36–37 only after identifying four distinct shoulders in slots 60–63. The menu may still display old bindings. Transfer uses a version-checked runtime hook on the same-note reset path. It leaves timing, unrelated updates and normal releases to the game. No game executable or save file is patched on disk.
-
-[MikuPadConfig](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/mod/README.md) offers Switch-style remapping directly in the game. Both approaches affect controller input during play. Combining them is untested and discouraged.
 
 Run `./build.ps1` on Windows x64 with Zig 0.13.0 and the .NET Framework 4.x compiler. The script verifies a pinned [MinHook](https://github.com/TsudaKageyu/minhook/tree/c3fcafdc10146beb5919319d0683e44e3c30d537) ZIP and builds under `build/`. For offline builds, place the matching archive at `build/minhook.zip`. See [third-party notices](MinHook-LICENSE.txt).
 

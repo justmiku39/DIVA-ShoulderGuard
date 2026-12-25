@@ -2,7 +2,22 @@
 
 [English](README.md) · [下载 v0.3.1 Windows 64 位版](https://github.com/justmiku39/DIVA-ShoulderGuard/releases/tag/v0.3.1) · [功能设置示例](ShoulderGuard.example.ini) · [键位示例](config.example.toml)
 
-这是 Steam 版《初音未来 Project DIVA MEGA39’s＋》的 **MOAR MACROS 扩展**。四个肩键各绑一枚音符后，可以过滤冲突的四键齐按，调整有线 DualShock 4 的连打手感，也可以选择让肩键和常规按键各自处理同音补打。
+**肩键独立 HOLD 和 L2 / R2 连打优化**。这是 Steam 版《初音未来 Project DIVA MEGA39’s＋》的 MOAR MACROS 扩展。四个肩键各绑一个音符后，用 **DIVA-Feel.exe** 调整以下功能，不会改动键位。
+
+- **肩键独立 HOLD**（练习用，默认关）。假设 R1 对应 ○。按着面键 ○ 的 HOLD 时，可以用 R1 补打下一枚 ○，原来的 HOLD 继续。反过来也可以。肩键与十字键同样适用，面键与十字键互按仍由原版处理。原键要保持按下，此功能可能影响加分。
+- **扳机快速复位和防误松**（默认开）。有线 DS4 二代连打时，扳机回弹一部分就能再次触发。扳机本身按住 HOLD 时，需要更明显的松开动作，减少手指放松造成的中断。比如用默认参数从 255 回弹到 120 再按到底，普通连打会产生第二击，维持 HOLD 的扳机会保持按下。
+
+## 与 MikuPadConfig 的区别
+
+两个项目都能让肩键单押。**识别下一次按下**和**保留上一枚音符的 HOLD**是两个不同的判断。
+
+| 需求 | ShoulderGuard v0.3.1 | MikuPadConfig v1.1 |
+| --- | --- | --- |
+| 设置肩键单押 | 通过 MOAR MACROS 配置，附带独立改键工具和四押过滤 | 在游戏内恢复 Switch 风格的手柄设置页，可直接为各个按键分配功能 |
+| 按住时补打同音 | 新按下交给游戏判定。可另开独立 HOLD，保护肩键与面键或十字键之间的补打 | 会把另一实体键的按下识别成新一击。未确认是否同样保留已有 HOLD |
+| 优化 L2 / R2 | 有线 DS4 二代可调初次触发、再次下压和复位回弹，另有 HOLD 防误松和测试工具 | 所查版本未列出同等的模拟扳机调节功能 |
+
+对照依据为 MikuPadConfig 的[使用说明](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/mod/README.md#how-it-works)、[键位配置](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/mod/config.toml)和[补打处理代码](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/src/play.cpp#L75-L90)。两套方案都会影响打歌时的手柄输入，未实测共存，建议分开使用。
 
 **已有旧版时**，请退出游戏，把 Release 里的 Windows 压缩包解压到 `macros.dll` 所在目录。保留原有的 `config.toml` 和 `ShoulderGuard.ini`。压缩包只带示例配置。打开 **DIVA-Feel.exe** 即可调整功能，保存后下次启动游戏生效。
 
@@ -17,9 +32,7 @@
 | 扳机 HOLD 防误松 `HoldGuard` | 开 | 扳机承担 HOLD 时，要求更深的回弹才允许重新触发。只在快速复位开启时生效。 |
 | 肩键独立 HOLD `Transfer` | **关** | 实验性练习选项。肩键与面键或十字键互相补打同一音符时，尽量保留原 HOLD。 |
 
-**在练习模式试一下**。假设 R1 对应 ○，先用面键按住 ○ 的 HOLD，保持按住，再用 R1 补打下一枚 ○。然后反过来试。打开独立 HOLD 后，两种方向都应保留原 HOLD，新的按下也会交给游戏判定。面键与十字键互按仍走原规则。原按键松开、同帧多键来源不明或多押中有其他按键松开时，HOLD 仍可能结束。
-
-**独立 HOLD 可能影响加分**，建议练习时使用。需要与原版成绩比较时请关闭。这里没有验证与 Switch 完全一致。DIVA-Feel 的“刷新计数”读取本次启动中阻止同音取消的次数，不能当作命中数。退出游戏后计数清零。
+多押中如有其他必要按键松开，或同帧无法区分按键来源，HOLD 仍可能结束。需要与原版成绩比较时请关闭独立 HOLD。未验证与 Switch 完全一致。DIVA-Feel 的“刷新计数”显示本次游戏中阻止同音取消的次数，不能当作命中数。退出游戏后计数清零。
 
 ## 首次安装
 
@@ -50,8 +63,6 @@
 ## 兼容性和验证
 
 额外的键位由 MOAR MACROS 提供。ShoulderGuard 在 60–63 号槽识别到四个不同肩键后才会过滤冲突的 36、37 号四押槽。游戏菜单仍可能显示旧绑定。独立 HOLD 先校验版本，再在运行时处理同音取消分支。正常计时、松手和其他更新仍交给游戏。插件不修改磁盘上的游戏程序或存档。
-
-同类项目 [MikuPadConfig](https://github.com/alexankitty/MikuPadConfig/blob/139cfe285e5f3c2fdc51a8f3e7bc71549e93af2e/mod/README.md) 能在游戏里恢复 Switch 式键位设置。两种方案都涉及打歌时的手柄输入，尚未验证兼容性，建议不要叠加。
 
 在 Windows x64 上使用 Zig 0.13.0 和 .NET Framework 4.x C# 编译器运行 `./build.ps1`。脚本校验固定版本的 [MinHook](https://github.com/TsudaKageyu/minhook/tree/c3fcafdc10146beb5919319d0683e44e3c30d537) 压缩包，把结果输出到 `build/`。离线构建可预先将对应压缩包放到 `build/minhook.zip`。详见[第三方许可](MinHook-LICENSE.txt)。
 
